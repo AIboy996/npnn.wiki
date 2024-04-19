@@ -1,6 +1,4 @@
-We have three class in this file.
-
-`Operation` `Module` and `Optimizer`.
+We have three classes in this file:
 
 - `Operation` is base class for operations between tensors.
 - `Module` is base class for neural network parts. This name is just like pytorch.
