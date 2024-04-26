@@ -1,9 +1,8 @@
 Welcome to the npnn wiki!
 
 ## Mini-example: dynamic gradient calculation 
-$$
-y = \lVert \mathrm{softmax}(Ax+b) \rVert_2
-$$
+$$y = \lVert \mathrm{softmax}(Ax+b) \rVert_2$$
+
 find gradient of $f$ w.r.t. $A$ and $b$ given fixed $x$.
 ```python
 from npnn import Tensor, np
@@ -58,17 +57,12 @@ print('check b_grad all close:', np.allclose(b_grad_npnn, b_grad_torch))
 
 ### high order term
 **Gradient of second(or more)-order term** is not considered:
-$$
-y = x^Tx
-$$
+$$y = x^Tx$$
 we know 
-$$
-\frac{dy}{dx} = 2x
-$$
+$$\frac{dy}{dx} = 2x$$
 but `npnn` will give wrong anwser:
-$$
-\frac{dy}{dx} = x
-$$
+$$\frac{dy}{dx} = x$$
+
 ```python
 from npnn.functional import Inner
 x = Tensor(np.random.random((1, 3, 1)), requires_grad=True)
